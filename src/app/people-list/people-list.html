@@ -1,3 +1,11 @@
+
+<input
+  type="text"
+  placeholder="Rechercher un prénom ou un nom..."
+  [value]="search()"
+  (input)="search.set($any($event.target).value)"
+/>
+
 <section>
     @if (service.loading()) {
         <p>Chargement en cours</p>
@@ -9,7 +17,29 @@
           
         }
     }
-      @else if (people === null){
+      @else if (people() === null){
     <p>L'annuaire est indisponible. Réessaie dans un instant.</p>
   }
+</section>
+<section>
+    
+    @if(numberPage() === 1){
+          <button disabled>Précédent</button>
+    }
+    @else  {
+        <button (click)="loadPagePrevious()">Précédent</button>
+    }
+    <p>{{ numberPage()}}/3</p>
+    
+    @if (numberPage() === 1 ){
+        <button (click)="loadPageTwo()">Suivant</button>
+    } 
+    
+    @else if (numberPage() === 2){
+        <button (click)="loadPageTree()">Suivant</button>
+    }
+    @else  {
+        <button disabled>Suivant</button>
+    }
+   
 </section>
