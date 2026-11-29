@@ -1,25 +1,24 @@
 
 <div class="containerPeople">
+  <div class="cardPerson">
+<button
+  class="star"
+  [class.active]="isFavorite(person().login.uuid)"
+  (click)="$event.stopPropagation(); toggleFavorite(person())">
+  {{ isFavorite(person().login.uuid) ? '★' : '☆' }}
+</button>
+  <a [routerLink]="['/personnes', person().login.uuid]">
+    <img [src]="person().picture.large" class="imagePerson">
 
-
-    <div class="cardPerson">
-
-      <img [src]="person().picture.large" class="imagePerson">
-
-      <div class="infoPerson">
-        <h3>
-          {{ person().name.title }}
-          {{ person().name.first }}
-          {{ person().name.last }}
-        </h3>
-
-        <p>Âge : {{ person().dob.age }}</p>
-        <p>Email : {{ person().email }}</p>
-        <p>Téléphone : {{ person().phone }}</p>
-        <p>Ville : {{ person().location.city }}</p>
-      </div>
-
+    <div class="infoPerson">
+      <h3>
+        {{ person().name.title }}
+        {{ person().name.first }}
+        {{ person().name.last }}
+      </h3>
+      <p> {{ person().location.city}}</p>
     </div>
-  
 
+  </a>
+  </div>
 </div>

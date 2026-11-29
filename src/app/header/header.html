@@ -1,5 +1,9 @@
 <header>
-    <h1>Annuaire</h1>
-    <p>{{count()}} personnes</p>
+  <h1>Annuaire</h1>
+  <p>{{count()}} personnes</p>
+
+  <nav>
     <a routerLink="/annuaire">Annuaire</a>
+    <a routerLink="/favoris">Favoris {{countFavoris()}}</a>
+  </nav>
 </header>

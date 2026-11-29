@@ -1,0 +1,14 @@
+<section>
+  <div>
+    @for(personFavoris of peopleFavoris(); track personFavoris.login.uuid) {
+      <div>
+        <span class="star">★</span>
+
+        <img [src]="personFavoris.picture.large" alt="image d'une personne"/>
+        <p class="pcity">{{ personFavoris.name.first }}</p>
+        <p class="pcity">{{ personFavoris.name.last }}</p>
+        <p>{{ personFavoris.location.city }}</p>
+      </div>
+    }
+  </div>
+</section>

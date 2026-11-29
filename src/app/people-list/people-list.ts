@@ -4,7 +4,7 @@ import { PersonCart } from '../person-cart/person-cart';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [PersonCart, RouterLink],
+  imports: [PersonCart],
   selector: 'app-people-list',
   styleUrl: './people-list.css',
   templateUrl: './people-list.html',
