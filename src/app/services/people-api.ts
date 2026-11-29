@@ -33,4 +33,11 @@ export class PeopleApi {
         }
 
     }
+
+    async add(person: Person): Promise<Person> {
+
+  this.people.update(people => [...people, person]);
+
+  return person;
+}
 }
